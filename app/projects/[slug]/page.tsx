@@ -8,13 +8,26 @@ import ProjectDescription from "@/components/Projects/ProjectDescription";
 import ProjectImage from "@/components/Projects/ProjectImage";
 import { getProjects } from "@/lib/sanity/projects";
 import { safeProjectUrl } from "@/lib/projects";
+import { createPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = (await getProjects()).find(item => item.slug === slug);
-  return { title: project ? `${project.title} | Shreeyash Shrestha` : "Project not found", description: project?.summary };
+  if (!project) {
+    return {
+      title: "Project Not Found",
+      alternates: { canonical: `/projects/${encodeURIComponent(slug)}` },
+      robots: { index: false, follow: true },
+    };
+  }
+
+  return createPageMetadata({
+    title: project.title,
+    description: project.summary,
+    pathname: `/projects/${encodeURIComponent(slug)}`,
+  });
 }
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
@@ -47,7 +60,7 @@ export default async function ProjectPage({ params }: Props) {
       <aside className="rounded-2xl border border-border bg-card p-6">
         <h2 className="mb-5 text-sm font-semibold">Built with</h2>
         <div className="flex flex-wrap gap-2">{project.tags.map(tag => <span key={tag} className="rounded-full border border-brand/20 px-3 py-1 text-xs text-brand">{tag}</span>)}</div>
-        {(liveUrl || sourceUrl) && <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6">{liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-brand">Visit live project ?</a>}{sourceUrl && <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-brand">View source code ?</a>}</div>}
+        {(liveUrl || sourceUrl) && <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6">{liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-brand">Visit live project ?</a>}{sourceUrl && <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-brand">View source code </a>}</div>}
       </aside>
     </div>
   </main>;

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import Footer from "@/components/Home/Footer/Footer";
 import ScrollToTop from "@/components/Helper/ScrollToTop";
 import Preloader from "@/components/Helper/Preloader";
+import { SITE_URL } from "@/lib/seo";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -15,8 +16,15 @@ const font = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Shreeyash Shrestha | Full-Stack Web Developer & Data Engineer",
-  description: "I’m Shreeyash Shrestha, a full-stack web developer, data engineer, data scientist, and data analyst. Explore my projects and resume.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Shreeyash Shrestha | Full-Stack Web Developer, Data Engineer, Data Scientist, Data Analyst",
+    template: "%s | Shreeyash Shrestha",
+  },
+  description:
+    "Shreeyash Shrestha is a full-stack web developer trained in data engineering at Dlytica Academy, with a Data Science specialization in BCS (Hons) and data analytics coursework at IIMS College, Taylor's University.",
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
