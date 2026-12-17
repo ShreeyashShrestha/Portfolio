@@ -2,7 +2,7 @@ import ServiceCard from "./ServiceCard";
 
 const Services = () => {
   return (
-    <div className="py-10 md:py-16">
+    <div id="services" className="py-10 md:py-16">
       <h1 className="px-5 text-center text-2xl md:text-4xl xl:text-5xl font-bold text-foreground">
         Collaborate with brands <br /> and agencies to create <br /> impactful
         results

@@ -6,22 +6,22 @@ export const NavLinks = [
   },
   {
     id: 2,
-    url: "/services",
+    url: "/#services",
     Label: "Services",
   },
   {
     id: 3,
-    url: "/resume",
+    url: "/#resume",
     Label: "Resume",
   },
   {
     id: 4,
-    url: "/work",
+    url: "/#projects",
     Label: "Work",
   },
   {
     id: 5,
-    url: "/contact",
+    url: "/#contact",
     Label: "Contact",
   },
 ];

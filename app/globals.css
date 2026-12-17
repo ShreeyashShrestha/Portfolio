@@ -134,7 +134,13 @@
     }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     }
+
+  @media (min-width: 768px) {
+    html { scroll-padding-top: 12vh; }
+  }
 }
 .portfolio-preloader {
   transition: opacity 600ms ease;
@@ -176,6 +182,7 @@
   to { background-position: 0% center; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .portfolio-preloader { transition: none; }
   .preloader-shine {
     animation: none;

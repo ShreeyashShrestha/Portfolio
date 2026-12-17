@@ -8,7 +8,7 @@ import { FaRedhat } from "react-icons/fa6";
 
 const Resume = () => {
   return (
-    <div className="py-10 md:pt-20 md:pb-16">
+    <div id="resume" className="py-10 md:pt-20 md:pb-16">
       <div className="w-full px-5 sm:w-[85%] sm:px-0 lg:w-[70%] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
         {/* Work part */}
         <div>

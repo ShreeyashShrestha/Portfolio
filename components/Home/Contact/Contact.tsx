@@ -57,7 +57,7 @@ const Contact = () => {
     }
   };
   return (
-    <div className="py-10 md:py-16">
+    <div id="contact" className="py-10 md:py-16">
       <div className="w-full px-5 sm:w-[90%] sm:px-0 md:w-[80%] lg:w-[70%] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 items-center">
         {/* Text Context */}
         <div>
