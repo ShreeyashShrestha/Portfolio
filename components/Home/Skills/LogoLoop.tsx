@@ -827,8 +827,9 @@ const createEngine = (
   };
 
   const onEnter = (e: PointerEvent) => {
-    st.hovered = true;
-    if (e.pointerType !== 'touch') {
+    const isTouch = e.pointerType === 'touch';
+    st.hovered = !isTouch;
+    if (!isTouch) {
       st.pointerInside = true;
       st.pointer = local(e);
     }
