@@ -154,6 +154,23 @@
   -webkit-text-fill-color: transparent;
   animation: preloader-shine-sweep 1400ms linear infinite;
 }
+.blog-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.blog-editor h2 { margin: .75rem 0; font-size: 1.5rem; line-height: 2rem; font-weight: 700; }
+.blog-editor h3 { margin: .65rem 0; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+.blog-editor ul, .blog-content ul { display: block !important; list-style-type: disc !important; margin: .5rem 0 !important; padding-left: 1.75rem !important; }
+.blog-editor ol, .blog-content ol { display: block !important; list-style-type: decimal !important; margin: .5rem 0 !important; padding-left: 1.75rem !important; }
+.blog-editor li, .blog-content li { display: list-item !important; padding-left: .25rem; }
+.blog-editor blockquote { margin: .75rem 0; border-left: 3px solid var(--brand); padding-left: 1rem; color: var(--muted-foreground); font-style: italic; }
+.blog-editor pre { margin: .75rem 0; overflow-x: auto; border-radius: .75rem; background: #020617; padding: 1rem; color: #f8fafc; font-family: ui-monospace, monospace; white-space: pre-wrap; }
+.blog-editor a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.blog-editor code { border-radius: .25rem; background: var(--muted); padding: .125rem .375rem; font-family: ui-monospace, monospace; font-size: .9em; }
+.blog-editor .blog-editor-image { margin: 1rem 0; width: fit-content; max-width: 100%; border: 1px solid var(--border); border-radius: .75rem; background: var(--card); padding: .5rem; }
+.blog-editor .blog-editor-image img { display: block; max-height: 20rem; max-width: 100%; border-radius: .5rem; object-fit: contain; }
+.blog-editor .blog-editor-image button { margin-top: .5rem; border-radius: .5rem; padding: .35rem .6rem; color: var(--destructive); font-size: .75rem; font-weight: 600; }
 @keyframes preloader-shine-sweep {
   from { background-position: 100% center; }
   to { background-position: 0% center; }

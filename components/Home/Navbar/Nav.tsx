@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { BiDownload } from "react-icons/bi";
 import { FaCode } from "react-icons/fa";
 import { HiBars3BottomRight } from "react-icons/hi2";
+import { ChevronDown } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 type Props = {
@@ -13,6 +14,7 @@ type Props = {
 
 const Nav = ({ openNav }: Props) => {
   const [navBg, setNavBg] = useState(false);
+  const [blogsOpen, setBlogsOpen] = useState(false);
 
   useEffect(() => {
     const handler = () => {
@@ -47,6 +49,7 @@ const Nav = ({ openNav }: Props) => {
         {/* navLinks */}
         <div className="hidden lg:flex items-center space-x-10">
           {NavLinks.map((link) => {
+            if (link.Label === "Blogs") return null;
             return (
               <Link
                 key={link.id}
@@ -57,6 +60,15 @@ const Nav = ({ openNav }: Props) => {
               </Link>
             );
           })}
+          <div className="relative" onMouseEnter={() => setBlogsOpen(true)} onMouseLeave={() => setBlogsOpen(false)}>
+            <button type="button" aria-haspopup="menu" aria-expanded={blogsOpen} onClick={() => setBlogsOpen(value => !value)} className="inline-flex items-center gap-1 text-base hover:text-brand text-foreground font-medium transition-all duration-200">Blogs <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${blogsOpen ? "rotate-180" : ""}`} /></button>
+            {blogsOpen && <div className="absolute right-0 top-full w-48 pt-3">
+              <div role="menu" className="rounded-xl border border-border bg-card p-2 shadow-lg">
+                <Link role="menuitem" href="/blogs/create" onClick={() => setBlogsOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">Create blog</Link>
+                <Link role="menuitem" href="/blogs" onClick={() => setBlogsOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">Read blogs</Link>
+              </div>
+            </div>}
+          </div>
         </div>
         {/* buttons */}
         <div className="flex items-center gap-3 sm:gap-4">

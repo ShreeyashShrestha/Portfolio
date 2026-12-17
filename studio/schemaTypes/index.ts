@@ -1,3 +1,4 @@
 import testimonial from "./testimonial";
 import project from "./project";
-export const schemaTypes = [testimonial, project];
+import blog from "./blog";
+export const schemaTypes = [testimonial, project, blog];

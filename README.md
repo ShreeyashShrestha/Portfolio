@@ -43,4 +43,6 @@ Run the existing Studio with `npm --prefix studio run dev`, sign in to Sanity, a
 
 The website reads published content on each request; drafts stay private. It uses the existing server-only `SANITY_PROJECT_ID`, `SANITY_DATASET`, and `SANITY_API_TOKEN` environment variables. No project write endpoint or credentials are exposed to visitors. Manage Studio membership in Sanity so only your admin account has editing access; the website does not change existing project permissions. Deploy the updated Studio separately if you use a hosted Studio.
 
+Public testimonial and blog submissions, along with blog voting, also require `NEXT_PUBLIC_TURNSTILE_SITE_KEY` at build time and `TURNSTILE_SECRET_KEY` on the server. These endpoints stay unavailable in production if either key is missing.
+
 Until the first Sanity project is published, the three existing projects are shown from `lib/projects.ts`. After that, Sanity becomes the project list. The existing screenshots provide one image per project; upload more in Studio to populate the gallery. Existing project descriptions and confirmed stack details are preserved; complete any missing stack information in Studio.
