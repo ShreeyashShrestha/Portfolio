@@ -123,6 +123,7 @@ interface Geometry {
 
 interface Drag {
   id: number;
+  pointerType: string;
   x: number;
   y: number;
   active: boolean;
@@ -187,7 +188,7 @@ const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(
 
 const SMOOTH_TAU = 0.25;
 const GLIDE_TAU = 0.8;
-const DRAG_THRESHOLD = 6;
+const DRAG_THRESHOLD = 4;
 const MAX_FLING = 4000;
 const INTRO_TIME = 0.7;
 const INTRO_STAGGER = 0.45;
@@ -741,7 +742,9 @@ const createEngine = (
       if (Math.abs(st.scrollVel) > 1) busy = true;
       target += clamp(st.scrollVel * cfg.scrollBoost, -3000, 3000) * travel * cfg.dirSign;
     }
-    if (st.drag?.active) {
+    // Freeze the marquee as soon as a touch begins so it does not slide
+    // underneath the finger while the browser resolves the swipe direction.
+    if (st.drag?.active || st.drag?.pointerType === 'touch') {
       busy = true;
     } else if (st.seek) {
       st.seek.t = Math.min(1, st.seek.t + dt / st.seek.dur);
@@ -847,7 +850,7 @@ const createEngine = (
     if (!config.current.draggable || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const [x, y] = local(e);
     if (e.pointerType !== 'touch') st.pointer = [x, y];
-    st.drag = { id: e.pointerId, x, y, active: false, samples: [], scale: dragScale(), anchor: 0, offset: 0 };
+    st.drag = { id: e.pointerId, pointerType: e.pointerType, x, y, active: false, samples: [], scale: dragScale(), anchor: 0, offset: 0 };
   };
 
   const onMove = (e: PointerEvent) => {
