@@ -223,8 +223,8 @@ export default function BlogSubmissionForm() {
             <p className="text-sm text-brand">Preview</p>
             <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{title || "Untitled blog"}</h1>
             <p className="mt-3 text-sm text-muted-foreground">By {author || "Author"}</p>
-            {tags.length > 0 && <ul aria-label="Blog tags" className="mt-4 flex flex-wrap gap-2">{tags.map(tag => <li key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{tag}</li>)}</ul>}
-            <p className="mt-6 rounded-xl bg-muted p-4 text-base leading-7">{description || "Description"}</p>
+            {tags.length > 0 && <ul aria-label="Blog tags" className="mt-4 flex flex-wrap gap-2">{tags.map(tag => <li key={tag} className="rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs text-foreground">{tag}</li>)}</ul>}
+            <p className="mt-6 rounded-xl border border-border bg-card p-4 text-base leading-7">{description || "Description"}</p>
             <div className="mt-7"><BlogContent body={compiledBody} draftImages={images} /></div>
           </article>
           {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
