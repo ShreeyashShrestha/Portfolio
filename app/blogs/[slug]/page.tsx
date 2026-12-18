@@ -31,8 +31,8 @@ export default async function BlogPage({ params }: PageProps<"/blogs/[slug]">) {
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">{new Date(blog._createdAt).toISOString().slice(0, 10)}</p>
       <h1 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">{blog.title}</h1>
       <p className="mt-4 text-muted-foreground">By {blog.author}</p>
-      {blog.tags.length > 0 && <ul aria-label="Blog tags" className="mt-4 flex flex-wrap gap-2">{blog.tags.map(tag => <li key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{tag}</li>)}</ul>}
-      <p className="mt-8 rounded-2xl bg-muted p-5 text-lg leading-8">{blog.description}</p>
+      {blog.tags.length > 0 && <ul aria-label="Blog tags" className="mt-4 flex flex-wrap gap-2">{blog.tags.map(tag => <li key={tag} className="rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs text-foreground">{tag}</li>)}</ul>}
+      <p className="mt-8 rounded-2xl border border-border bg-card p-5 text-lg leading-8">{blog.description}</p>
       <div className="mt-8"><BlogContent body={blog.body} /></div>
       <div className="mt-10 space-y-5 border-t border-border pt-5">
         <BlogShare />
