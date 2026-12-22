@@ -1,6 +1,7 @@
 "use client";
 import { NavLinks } from "@/constant/constant";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BiDownload } from "react-icons/bi";
 import { FaCode } from "react-icons/fa";
@@ -13,6 +14,7 @@ type Props = {
 };
 
 const Nav = ({ openNav }: Props) => {
+  const pathname = usePathname();
   const [navBg, setNavBg] = useState(false);
   const [blogsOpen, setBlogsOpen] = useState(false);
 
@@ -50,15 +52,14 @@ const Nav = ({ openNav }: Props) => {
         <div className="hidden lg:flex items-center space-x-10">
           {NavLinks.map((link) => {
             if (link.Label === "Blogs") return null;
-            return (
-              <Link
-                key={link.id}
-                href={link.url}
-                className="text-base hover:text-brand text-foreground font-medium transition-all duration-200"
-              >
-                <p>{link.Label}</p>
-              </Link>
-            );
+            const className = "text-base hover:text-brand text-foreground font-medium transition-all duration-200";
+            const label = <p>{link.Label}</p>;
+
+            if (link.url.startsWith("/#") && pathname !== "/") {
+              return <a key={link.id} href={link.url} className={className}>{label}</a>;
+            }
+
+            return <Link key={link.id} href={link.url} className={className}>{label}</Link>;
           })}
           <div className="relative" onMouseEnter={() => setBlogsOpen(true)} onMouseLeave={() => setBlogsOpen(false)}>
             <button type="button" aria-haspopup="menu" aria-expanded={blogsOpen} onClick={() => setBlogsOpen(value => !value)} className="inline-flex items-center gap-1 text-base hover:text-brand text-foreground font-medium transition-all duration-200">Blogs <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${blogsOpen ? "rotate-180" : ""}`} /></button>

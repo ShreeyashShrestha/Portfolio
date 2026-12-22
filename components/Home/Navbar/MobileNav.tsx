@@ -2,6 +2,7 @@
 
 import { NavLinks } from "@/constant/constant";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { CgClose } from "react-icons/cg";
 import { ChevronDown } from "lucide-react";
@@ -12,6 +13,7 @@ type Props = {
 };
 
 const MobileNav = ({ closeNav, showNav }: Props) => {
+  const pathname = usePathname();
   const navOpen = showNav ? "translate-x-0" : "translate-x-[100%]";
   const [blogsOpen, setBlogsOpen] = useState(false);
 
@@ -28,13 +30,13 @@ const MobileNav = ({ closeNav, showNav }: Props) => {
       >
         {NavLinks.map((link) => {
           if (link.Label === "Blogs") return null;
-          return (
-            <Link key={link.id} href={link.url} onNavigate={closeNav}>
-              <p className="w-fit text-xl ml-12 border-b-[1.5px] pb-1 border-current sm:text-[30px]">
-                {link.Label}
-              </p>
-            </Link>
-          );
+          const label = <p className="w-fit text-xl ml-12 border-b-[1.5px] pb-1 border-current sm:text-[30px]">{link.Label}</p>;
+
+          if (link.url.startsWith("/#") && pathname !== "/") {
+            return <a key={link.id} href={link.url} onClick={closeNav}>{label}</a>;
+          }
+
+          return <Link key={link.id} href={link.url} onNavigate={closeNav}>{label}</Link>;
         })}
         <div className="ml-12">
           <button type="button" aria-expanded={blogsOpen} onClick={() => setBlogsOpen(value => !value)} className="inline-flex items-center gap-2 border-b-[1.5px] pb-1 text-xl sm:text-[30px]">Blogs <ChevronDown aria-hidden="true" className={`h-5 w-5 transition-transform ${blogsOpen ? "rotate-180" : ""}`} /></button>
