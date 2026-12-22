@@ -64,7 +64,9 @@
 }
 
 :root {
-    color-scheme: light;
+    /* Keep browsers with automatic darkening (including Samsung Internet)
+       from recoloring the explicitly selected light palette. */
+    color-scheme: only light;
     --background: #e4ecf4;
     --foreground: #142033;
     --card: #ffffff;
@@ -105,7 +107,7 @@
     --sidebar-ring: var(--ring);
 
     @variant dark {
-        color-scheme: dark;
+        color-scheme: only dark;
         --background: #0d0d1f;
         --foreground: #ffffff;
         --card: #131332;

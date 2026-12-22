@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Inter, Geist } from "next/font/google";
 import "./globals.css";
 import ResponsiveNav from "@/components/Home/Navbar/ResponsiveNav";
@@ -25,10 +25,6 @@ export const metadata: Metadata = {
   description:
     "Shreeyash Shrestha is a full-stack web developer trained in data engineering at Dlytica Academy, with a Data Science specialization in BCS (Hons) and data analytics coursework at IIMS College, Taylor's University.",
   alternates: { canonical: "/" },
-};
-
-export const viewport: Viewport = {
-  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
