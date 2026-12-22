@@ -49,7 +49,7 @@ export default function BlogList({ blogs, total, page, pageCount, sortBy }: { bl
         <h2 className="mt-3 text-2xl font-bold"><Link className="hover:text-brand focus-visible:outline-2 focus-visible:outline-ring" href={`/blogs/${blog.slug}`}>{blog.title}</Link></h2>
         <p className="mt-2 text-sm text-muted-foreground">By {blog.author}</p>
         <p className="mt-4 flex-1 leading-7 text-muted-foreground">{blog.description}</p>
-        {blog.tags.length > 0 && <ul aria-label="Blog tags" className="mt-4 flex flex-wrap gap-2">{blog.tags.map(tag => <li key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{tag}</li>)}</ul>}
+        {blog.tags.length > 0 && <ul aria-label="Blog tags" className="mt-4 flex flex-wrap gap-2">{blog.tags.map(tag => <li key={tag} className="rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs text-foreground">{tag}</li>)}</ul>}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
           <Link className="inline-flex items-center gap-2 font-semibold text-brand hover:underline" href={`/blogs/${blog.slug}`}>Read more <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
           <BlogVotes id={blog._id} initialLikes={blog.likes} initialDislikes={blog.dislikes} onCountsChange={updateCounts} voterReady={voterReady} />
