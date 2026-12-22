@@ -44,6 +44,39 @@ const Home = ({ projects }: { projects: Project[] }) => {
     };
   }, []);
 
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+
+    let firstFrame = 0;
+    let secondFrame = 0;
+    let cancelled = false;
+
+    const scrollToTarget = () => {
+      firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(() => {
+          if (!cancelled) target.scrollIntoView({ block: "start" });
+        });
+      });
+    };
+
+    if (document.readyState === "complete") {
+      scrollToTarget();
+    } else {
+      window.addEventListener("load", scrollToTarget, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", scrollToTarget);
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, []);
+
   return (
     <div className="overflow-hidden">
       <Hero />
