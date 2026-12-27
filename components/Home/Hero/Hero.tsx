@@ -57,9 +57,9 @@ const Hero = () => {
         {darkMode !== null && (
           <Lanyard
             face={darkMode ? "front" : "back"}
-            frontImage="/Images/mah.jpg"
-            backImage="/Images/IT-card.png"
-            strapImage="/Images/band.png"
+            frontImage="/Images/mah.webp"
+            backImage="/Images/IT-card.webp"
+            strapImage="/Images/band.webp"
             imageFit="cover"
             cardColor="#ffffff"
             orientation="portrait"
