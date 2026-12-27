@@ -1222,18 +1222,22 @@ const Lanyard = ({
       const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}`;
       if (imageKey !== applied.imageKey) {
         const token = ++imageToken;
-        Promise.all([
-          loadImage(imageCache, s.frontImage),
-          loadImage(imageCache, s.backImage),
-          loadImage(imageCache, s.strapImage),
-        ]).then(([front, back, strap]) => {
+        loadImage(imageCache, s.frontImage).then((front) => {
           if (!alive || token !== imageToken) return;
           images.front = front;
-          images.back = back;
-          images.strap = strap;
           paintFaces();
+        });
+        loadImage(imageCache, s.backImage).then((back) => {
+          if (!alive || token !== imageToken) return;
+          images.back = back;
+          paintFaces();
+        });
+        loadImage(imageCache, s.strapImage).then((strap) => {
+          if (!alive || token !== imageToken) return;
+          images.strap = strap;
           repaintStrap();
         });
+        applied.imageKey = imageKey;
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
       if (faceKey !== applied.faceKey) paintFaces();
