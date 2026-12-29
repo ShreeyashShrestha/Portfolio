@@ -38,12 +38,9 @@ export default defineType({
       options: { list: [{ title: "Pending approval", value: "pending" }, { title: "Approved", value: "approved" }, { title: "Rejected", value: "rejected" }], layout: "radio" },
       initialValue: "pending", validation: r => r.required(),
     }),
-    defineField({ name: "likes", title: "Likes", type: "number", initialValue: 0, readOnly: true }),
-    defineField({ name: "dislikes", title: "Dislikes", type: "number", initialValue: 0, readOnly: true }),
   ],
   orderings: [
     { title: "Newest", name: "newest", by: [{ field: "_createdAt", direction: "desc" }] },
-    { title: "Most liked", name: "mostLiked", by: [{ field: "likes", direction: "desc" }] },
   ],
   preview: { select: { title: "title", subtitle: "status" } },
 });

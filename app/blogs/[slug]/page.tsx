@@ -2,8 +2,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
 import { getPublishedBlog } from "@/lib/blogs";
-import BlogVotes from "@/components/Blogs/BlogVotes";
-import { BlogVoteSecurity } from "@/components/Blogs/BlogVoteSecurity";
 import BlogContent from "@/components/Blogs/BlogContent";
 import BlogShare from "@/components/Blogs/BlogShare";
 import { absoluteUrl } from "@/lib/seo";
@@ -36,7 +34,6 @@ export default async function BlogPage({ params }: PageProps<"/blogs/[slug]">) {
       <div className="mt-8"><BlogContent body={blog.body} /></div>
       <div className="mt-10 space-y-5 border-t border-border pt-5">
         <BlogShare />
-        <div className="flex flex-wrap items-center justify-between gap-4"><span className="font-medium">Was this blog helpful?</span><BlogVoteSecurity><BlogVotes id={blog._id} initialLikes={blog.likes} initialDislikes={blog.dislikes} /></BlogVoteSecurity></div>
       </div>
     </article>
   </main>;
