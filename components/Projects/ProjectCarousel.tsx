@@ -5,6 +5,8 @@ export default function ProjectCarousel({ children, label, thumbnails }: { child
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const drag = useRef<{ id: number; x: number; scroll: number; index: number; moved: boolean } | null>(null);
+  const thumbnailDrag = useRef<{ id: number; x: number; scroll: number; moved: boolean } | null>(null);
+  const suppressThumbnailClick = useRef(false);
   const suppressClick = useRef(false);
   const count = Children.count(children);
   const arrowClass = "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/95 text-foreground shadow-lg transition-colors enabled:hover:border-brand enabled:hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-default disabled:opacity-30 md:grid";
@@ -80,6 +82,47 @@ export default function ProjectCarousel({ children, label, thumbnails }: { child
     <div className="mt-6 flex items-center justify-center gap-4 px-6 md:px-10">
       <p className="text-xs tabular-nums text-muted-foreground" aria-live="polite">{String(active + 1).padStart(2, "0")} <span className="px-2">/</span> {String(count).padStart(2, "0")}</p>
     </div>
-    {thumbnails && count > 1 && <div className="mt-5 flex gap-3 overflow-x-auto pb-2" aria-label="Choose an image">{thumbnails.map((thumbnail, index) => <button key={index} type="button" onClick={() => go(index)} aria-label={`Show image ${index + 1}`} aria-pressed={active === index} className={`relative h-16 w-28 shrink-0 overflow-hidden rounded-lg border-2 ${active === index ? "border-brand" : "border-border opacity-60"}`}>{thumbnail}</button>)}</div>}
+    {thumbnails && count > 1 && <div className="mt-5 flex cursor-grab touch-pan-x select-none gap-3 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&.is-dragging]:cursor-grabbing" aria-label="Choose an image"
+      onPointerDown={event => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        event.preventDefault();
+        suppressThumbnailClick.current = false;
+        thumbnailDrag.current = { id: event.pointerId, x: event.clientX, scroll: event.currentTarget.scrollLeft, moved: false };
+      }}
+      onDragStart={event => event.preventDefault()}
+      onPointerMove={event => {
+        const current = thumbnailDrag.current;
+        if (!current || current.id !== event.pointerId) return;
+        const distance = event.clientX - current.x;
+        if (!current.moved && Math.abs(distance) < 6) return;
+        if (!current.moved) {
+          current.moved = true;
+          suppressThumbnailClick.current = true;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          event.currentTarget.classList.add("is-dragging");
+        }
+        event.preventDefault();
+        event.currentTarget.scrollLeft = current.scroll - distance;
+      }}
+      onPointerUp={event => {
+        const current = thumbnailDrag.current;
+        if (!current || current.id !== event.pointerId) return;
+        thumbnailDrag.current = null;
+        event.currentTarget.classList.remove("is-dragging");
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+      }}
+      onPointerCancel={event => {
+        thumbnailDrag.current = null;
+        event.currentTarget.classList.remove("is-dragging");
+      }}
+      onLostPointerCapture={() => { thumbnailDrag.current = null; }}
+      onClickCapture={event => {
+        if (suppressThumbnailClick.current) {
+          event.preventDefault();
+          event.stopPropagation();
+          suppressThumbnailClick.current = false;
+        }
+      }}
+    >{thumbnails.map((thumbnail, index) => <button key={index} type="button" onClick={() => go(index)} aria-label={`Show image ${index + 1}`} aria-pressed={active === index} className={`relative h-16 w-28 shrink-0 overflow-hidden rounded-lg border-2 ${active === index ? "border-brand" : "border-border opacity-60"}`}>{thumbnail}</button>)}</div>}
   </div>;
 }
