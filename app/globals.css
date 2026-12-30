@@ -2,6 +2,17 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Keep the page scrollable while hiding the browser scrollbar. */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 @custom-variant dark {
     &:where([data-theme="dark"], [data-theme="dark"] *) {
         @slot;
