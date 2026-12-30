@@ -6,22 +6,28 @@ const richTextBlock = defineArrayMember({
   marks: { decorators: [{ title: "Bold", value: "strong" }, { title: "Italic", value: "em" }], annotations: [] },
 });
 const imageFields = [
-  defineField({ name: "alt", title: "Image description", type: "string", validation: r => r.required(), description: "Describe this screenshot for visitors using a screen reader." }),
+  defineField({ name: "alt", title: "Image description", type: "string", validation: r => r.required(), description: "Describe this image for visitors using a screen reader." }),
   defineField({ name: "caption", title: "Caption", type: "string" }),
 ];
+const storyImage = defineArrayMember({ type: "image", title: "Project image", options: { hotspot: true }, fields: imageFields });
 export default defineType({
   name: "project", title: "Projects", type: "document",
   fields: [
     defineField({ name: "title", title: "Project title", type: "string", validation: r => r.required() }),
     defineField({ name: "slug", title: "Page URL", type: "slug", options: { source: "title", maxLength: 96 }, validation: r => r.required() }),
     defineField({ name: "summary", title: "Short description", type: "text", rows: 3, validation: r => r.required().max(300) }),
-    defineField({ name: "cover", title: "Cover image", type: "image", options: { hotspot: true }, fields: imageFields, validation: r => r.required() }),
-    defineField({ name: "images", title: "Screenshot gallery", description: "Drag to reorder. If empty, the cover image is shown on the detail page.", type: "array", of: [defineArrayMember({ type: "image", options: { hotspot: true }, fields: imageFields })] }),
+    defineField({
+      name: "category", title: "Project category", type: "string",
+      options: { list: ["Data Engineering", "Data Analysis", "Data Science", "Full Stack Development"], layout: "dropdown" },
+      initialValue: "Full Stack Development", validation: r => r.required(),
+    }),
+    defineField({ name: "cover", title: "Cover image (optional)", description: "Optional. Projects without a cover use a category graphic on the website.", type: "image", options: { hotspot: true }, fields: imageFields }),
+    defineField({ name: "images", title: "Screenshot gallery", description: "Drag to reorder. If empty, the cover image is shown on the detail page when one is provided.", type: "array", of: [defineArrayMember({ type: "image", options: { hotspot: true }, fields: imageFields })] }),
     defineField({ name: "tags", title: "Tech stack", type: "array", of: [defineArrayMember({ type: "string" })], options: { layout: "tags" }, validation: r => r.required().min(1).unique() }),
     defineField({
       name: "about", title: "About the project", type: "array",
-      description: "Write the full story. Select text and use the toolbar to create bullet or numbered lists.",
-      of: [richTextBlock],
+      description: "Write the full story. Add images, headings, and bullet or numbered lists between paragraphs.",
+      of: [richTextBlock, storyImage],
       validation: r => r.custom((value, context) => value?.length || context.document?.description ? true : "Write an about description."),
     }),
     defineField({
@@ -37,8 +43,8 @@ export default defineType({
         fields: [
           defineField({ name: "heading", type: "string", validation: r => r.required() }),
           defineField({
-            name: "richBody", title: "Body", type: "array", of: [richTextBlock],
-            description: "Use the toolbar to add bullet or numbered lists, bold text, and headings.",
+            name: "richBody", title: "Body", type: "array", of: [richTextBlock, storyImage],
+            description: "Add images, headings, bullet or numbered lists, bold text, and italics between paragraphs.",
             validation: r => r.custom((value, context) => {
               const previous = (context.parent as { body?: string } | undefined)?.body;
               return value?.length || previous?.trim() ? true : "Write a section body.";

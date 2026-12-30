@@ -40,10 +40,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         geist.variable,
       )}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-screen flex flex-col">
         <Preloader />
         <ResponsiveNav />
-        {children}
+        <div className="flex-1">{children}</div>
         <Footer />
         <ScrollToTop />
       </body>

@@ -1,5 +1,6 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import type { PortableTextBlock } from "@portabletext/types";
+import type { ProjectContentBlock } from "@/lib/projects";
+import ProjectStoryImage from "./ProjectStoryImage";
 
 const components: Partial<PortableTextComponents> = {
   block: {
@@ -14,9 +15,12 @@ const components: Partial<PortableTextComponents> = {
     bullet: ({ children }) => <li className="pl-1">{children}</li>,
     number: ({ children }) => <li className="pl-1">{children}</li>,
   },
+  types: {
+    image: ({ value }) => value.url ? <ProjectStoryImage src={value.url} alt={value.alt || "Project image"} caption={value.caption} /> : null,
+  },
 };
 
-export default function ProjectDescription({ content, fallback }: { content?: PortableTextBlock[]; fallback: string }) {
+export default function ProjectDescription({ content, fallback }: { content?: ProjectContentBlock[]; fallback: string }) {
   return <div className="space-y-5 text-base leading-8 text-muted-foreground">
     {content?.length ? <PortableText value={content} components={components} /> :
       fallback.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index} className="whitespace-pre-line">{paragraph}</p>)}

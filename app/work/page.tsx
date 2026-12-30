@@ -1,4 +1,4 @@
-import Projects from "@/components/Projects/Projects";
+import WorkProjects from "@/components/Projects/WorkProjects";
 import { getProjects } from "@/lib/sanity/projects";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 const WorkPage = async () => {
   return (
     <div className="pt-28 md:pt-[12vh]">
-      <Projects projects={await getProjects()} />
+      <WorkProjects projects={await getProjects()} />
     </div>
   );
 };

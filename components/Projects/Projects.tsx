@@ -3,7 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CircularCarousel from "../CircularCarousel";
-import type { Project } from "@/lib/projects";
+import Link from "next/link";
+import type { Project, ProjectImage } from "@/lib/projects";
+
+type ProjectWithCover = Project & { cover: ProjectImage };
 
 export default function Projects({ projects }: { projects: Project[] }) {
   const router = useRouter();
@@ -19,7 +22,8 @@ export default function Projects({ projects }: { projects: Project[] }) {
     window.addEventListener("resize", resizeCards);
     return () => window.removeEventListener("resize", resizeCards);
   }, []);
-  const items = projects.map(project => ({
+  const featuredProjects = projects.filter((project): project is ProjectWithCover => Boolean(project.cover));
+  const items = featuredProjects.map(project => ({
     src: project.cover.url,
     alt: project.cover.alt,
     title: project.title,
@@ -61,12 +65,12 @@ export default function Projects({ projects }: { projects: Project[] }) {
             innerShade={0.6}
             cornerRadius={12}
             onItemClick={(_, index) => {
-              const project = projects[index];
+              const project = featuredProjects[index];
               if (project) router.push(`/projects/${encodeURIComponent(project.slug)}`);
             }}
           />
         </div>
-      ) : <p className="mt-8 text-center text-muted-foreground">New projects are on the way.</p>}
+      ) : <p className="mt-8 text-center text-muted-foreground">Browse the full collection on the <Link href="/work" className="text-brand hover:underline">Work page</Link>.</p>}
     </section>
   );
 }

@@ -16,7 +16,7 @@ export const NavLinks = [
   },
   {
     id: 4,
-    url: "/#projects",
+    url: "/work",
     Label: "Work",
   },
   {
