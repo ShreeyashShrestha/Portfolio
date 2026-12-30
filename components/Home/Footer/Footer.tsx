@@ -7,12 +7,12 @@ import {
 } from "react-icons/fa";
 
 const footerLinks = [
-  { label: "Home", href: "/" },
+  { label: "Home", href: "/#home" },
   { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Resume", href: "/resume" },
+  { label: "Services", href: "/#services" },
+  { label: "Resume", href: "/#resume" },
   { label: "Blogs", href: "/blogs" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const Footer = () => {

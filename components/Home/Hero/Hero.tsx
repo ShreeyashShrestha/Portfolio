@@ -10,7 +10,7 @@ const Hero = () => {
   const darkMode = useSyncExternalStore(subscribeToTheme, isDarkMode, () => null);
 
   return (
-    <div className="relative flex min-h-svh flex-col items-center justify-start gap-4 overflow-hidden pt-20 pb-12 text-foreground md:h-screen md:min-h-screen md:flex-row md:justify-center md:gap-0 md:py-0">
+    <div id="home" className="relative flex min-h-svh flex-col items-center justify-start gap-4 overflow-hidden pt-20 pb-12 text-foreground md:h-screen md:min-h-screen md:flex-row md:justify-center md:gap-0 md:py-0">
       <div className="hero-copy relative z-10 order-2 flex w-full flex-1 flex-col items-center justify-center px-6 pt-4 text-center sm:px-10 md:order-1 md:w-1/2 md:flex-none md:items-start md:px-8 md:pt-0 md:text-left lg:px-14">
         <h1
           data-aos="fade-up"
