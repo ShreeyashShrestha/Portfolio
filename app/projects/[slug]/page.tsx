@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
   const liveUrl = safeProjectUrl(project.liveUrl);
   const sourceUrl = safeProjectUrl(project.sourceUrl);
   return <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-20 text-foreground md:px-10 md:pt-24">
-    <Link href="/work" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-action-muted px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+    <Link href="/work" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:border-primary-hover hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
       <ArrowLeft size={18} aria-hidden="true" />
       Back to projects
     </Link>
