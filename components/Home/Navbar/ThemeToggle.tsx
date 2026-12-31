@@ -2,14 +2,27 @@
 
 import { isDarkMode, subscribeToTheme } from "@/lib/theme";
 import { Moon, Sun } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
 
 function serverIsDarkMode() {
   return false;
 }
 
-function toggleTheme() {
-  document.documentElement.dataset.theme = isDarkMode() ? "light" : "dark";
+function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+  const root = document.documentElement;
+  const nextTheme = isDarkMode() ? "light" : "dark";
+  const bounds = event.currentTarget.getBoundingClientRect();
+  root.style.setProperty("--theme-origin-x", `${bounds.left + bounds.width / 2}px`);
+  root.style.setProperty("--theme-origin-y", `${bounds.top + bounds.height / 2}px`);
+
+  if (document.startViewTransition) {
+    document.startViewTransition(() => {
+      root.dataset.theme = nextTheme;
+    });
+    return;
+  }
+
+  root.dataset.theme = nextTheme;
 }
 
 export default function ThemeToggle() {

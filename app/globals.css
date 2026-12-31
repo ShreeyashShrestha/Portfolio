@@ -194,9 +194,27 @@ body::-webkit-scrollbar {
   from { background-position: 100% center; }
   to { background-position: 0% center; }
 }
+
+@keyframes theme-color-flow {
+  from { clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y)); }
+  to { clip-path: circle(150vmax at var(--theme-origin-x) var(--theme-origin-y)); }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1200ms;
+  animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+}
+
+::view-transition-new(root) {
+  animation-name: theme-color-flow;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .portfolio-preloader { transition: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 1ms; }
   .preloader-shine {
     animation: none;
     background: none;
