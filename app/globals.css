@@ -124,7 +124,7 @@ body::-webkit-scrollbar {
 
     @variant dark {
         color-scheme: only dark;
-        --background: #0b0c0e;
+        --background: #19171f;
         --foreground: #f7f3fa;
         --card: #30343d;
         --card-foreground: #f7f3fa;
