@@ -41,7 +41,7 @@ export default function WorkProjects({ projects }: { projects: Project[] }) {
               onClick={() => setActiveCategory(category)}
               className={`rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${selected
                 ? "border-primary bg-primary text-primary-foreground hover:bg-primary-hover"
-                : "border-border bg-card text-foreground hover:border-brand/60 hover:text-brand"}`}
+                : "border-border bg-card text-card-foreground hover:border-brand/60 hover:text-brand"}`}
             >
               {category}
             </button>

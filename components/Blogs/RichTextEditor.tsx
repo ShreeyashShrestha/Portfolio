@@ -273,12 +273,12 @@ export default function RichTextEditor({ onChange, onImageAdd, onImageRemove }: 
     </div>
     {linkOpen && <div className="flex flex-wrap items-center gap-2 border-b border-border bg-card p-3">
       <label htmlFor={linkInputId} className="sr-only">Link URL</label>
-      <input ref={linkInputRef} id={linkInputId} type="text" value={linkUrl} onChange={event => setLinkUrl(event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); applyLink(); } }} placeholder="https://example.com" className="min-w-0 flex-1 rounded-lg border border-border bg-card px-3 py-2 text-sm" />
+      <input ref={linkInputRef} id={linkInputId} type="text" value={linkUrl} onChange={event => setLinkUrl(event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); applyLink(); } }} placeholder="https://example.com" className="min-w-0 flex-1 rounded-lg border border-border bg-input px-3 py-2 text-sm text-foreground" />
       <button type="button" onClick={applyLink} className="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">Apply link</button>
       <button type="button" className="rounded-lg px-3 py-2 text-sm hover:bg-muted" onClick={() => setLinkOpen(false)}>Cancel</button>
       {linkError && <p role="alert" className="w-full text-sm text-destructive">{linkError}</p>}
     </div>}
-    <div ref={editorRef} contentEditable suppressContentEditableWarning role="textbox" aria-labelledby="blog-content-label" aria-multiline="true" data-placeholder="Write your blog here..." className="blog-editor min-h-64 max-h-[32rem] overflow-y-auto px-4 py-3 text-base leading-7 outline-none" onInput={commitEditor} onKeyUp={refreshActive} onMouseUp={refreshActive} />
+    <div ref={editorRef} contentEditable suppressContentEditableWarning role="textbox" aria-labelledby="blog-content-label" aria-multiline="true" data-placeholder="Write your blog here..." className="blog-editor min-h-64 max-h-[32rem] overflow-y-auto bg-input px-4 py-3 text-base leading-7 text-foreground outline-none" onInput={commitEditor} onKeyUp={refreshActive} onMouseUp={refreshActive} />
     <div className="border-t border-border px-4 py-2 text-xs text-muted-foreground">Select text to format. Use the image button to insert an image at the cursor.</div>
   </div>;
 }

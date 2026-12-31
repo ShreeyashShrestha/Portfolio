@@ -160,7 +160,7 @@ export default function BlogSubmissionForm() {
   }
 
   const tags = tagsText.split(",").map(tag => tag.trim()).filter(Boolean);
-  const fieldClass = "mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 text-foreground placeholder:text-muted-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  const fieldClass = "mt-2 w-full rounded-xl border border-border bg-input px-4 py-3 text-foreground placeholder:text-muted-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   return (
     <form onSubmit={submit} onInput={() => setPreviewed(false)} onChange={() => setPreviewed(false)} className="space-y-6" aria-describedby="submission-note">
       <p id="submission-note" className="rounded-xl border border-border bg-muted p-4 text-sm text-muted-foreground">Submissions are reviewed before publication. You can&apos;t edit or resubmit a blog after sending it.</p>
@@ -223,7 +223,7 @@ export default function BlogSubmissionForm() {
             <p className="text-sm text-brand">Preview</p>
             <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{title || "Untitled blog"}</h1>
             <p className="mt-3 text-sm text-muted-foreground">By {author || "Author"}</p>
-            {tags.length > 0 && <ul aria-label="Blog tags" className="mt-4 flex flex-wrap gap-2">{tags.map(tag => <li key={tag} className="rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs text-foreground">{tag}</li>)}</ul>}
+            {tags.length > 0 && <ul aria-label="Blog tags" className="mt-4 flex flex-wrap gap-2">{tags.map(tag => <li key={tag} className="rounded-full border border-brand/25 bg-secondary px-3 py-1 text-xs text-secondary-foreground">{tag}</li>)}</ul>}
             <p className="mt-6 rounded-xl border border-border bg-card p-4 text-base leading-7">{description || "Description"}</p>
             <div className="mt-7"><BlogContent body={compiledBody} draftImages={images} /></div>
           </article>

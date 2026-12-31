@@ -22,7 +22,7 @@ const Footer = () => {
         <div>
           <Link
             href="/"
-            className="rounded-sm text-lg font-bold text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            className="rounded-sm text-lg font-bold text-card-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
             Shreeyash Shrestha
           </Link>
@@ -35,7 +35,7 @@ const Footer = () => {
         </div>
 
         <nav aria-label="Footer navigation">
-          <h2 className="text-sm font-semibold text-foreground">Explore</h2>
+          <h2 className="text-sm font-semibold text-card-foreground">Explore</h2>
           <ul className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-3 md:grid-cols-2">
             {footerLinks.map((link) => (
               <li key={link.href}>
@@ -51,7 +51,7 @@ const Footer = () => {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold text-foreground">Let&apos;s connect</h2>
+          <h2 className="text-sm font-semibold text-card-foreground">Let&apos;s connect</h2>
           <a
             href="mailto:shreeyashofficialpc1@gmail.com"
             className="mt-3 inline-block break-all text-sm text-muted-foreground transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"

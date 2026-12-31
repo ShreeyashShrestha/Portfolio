@@ -25,7 +25,7 @@ function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
   root.dataset.theme = nextTheme;
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ cardSurface = false }: { cardSurface?: boolean }) {
   const isDark = useSyncExternalStore(subscribeToTheme, isDarkMode, serverIsDarkMode);
 
   return (
@@ -35,7 +35,7 @@ export default function ThemeToggle() {
       aria-pressed={isDark}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={toggleTheme}
-      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+      className={`grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-border ${cardSurface ? "bg-secondary text-card-foreground hover:bg-secondary" : "bg-transparent text-foreground hover:bg-action-muted"} transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand`}
     >
       <Moon aria-hidden="true" className="size-5 dark:hidden" />
       <Sun aria-hidden="true" className="hidden size-5 dark:block" />

@@ -78,38 +78,43 @@ body::-webkit-scrollbar {
     /* Keep browsers with automatic darkening (including Samsung Internet)
        from recoloring the explicitly selected light palette. */
     color-scheme: only light;
-    --background: #e4ecf4;
-    --foreground: #142033;
-    --card: #ffffff;
-    --card-foreground: var(--foreground);
+    --background: #e9e0d0;
+    --foreground: #24272b;
+    --card: #3a3935;
+    --card-foreground: #f7f3fa;
     --popover: var(--card);
-    --popover-foreground: var(--foreground);
-    --brand: #0f766e;
-    --primary: var(--brand);
-    --primary-hover: #115e59;
-    --primary-foreground: #ffffff;
-    --secondary: #e7f0f3;
-    --secondary-foreground: var(--foreground);
-    --muted: #e9eff6;
-    --muted-foreground: #475569;
-    --accent: var(--secondary);
-    --accent-foreground: var(--foreground);
-    --action-muted: #e1ecef;
-    --inset: #e3eaf3;
+    --popover-foreground: var(--card-foreground);
+    --brand: #a34213;
+    --primary: #e1793e;
+    --primary-hover: #ec8950;
+    --primary-foreground: #24272b;
+    --secondary: #4a4843;
+    --secondary-foreground: #f7f3fa;
+    --muted: #ded3c0;
+    --muted-foreground: #4a4d51;
+    --card-muted-foreground: #c8d3de;
+    --card-brand: #f28a50;
+    --card-highlight: #f28a50;
+    --card-success: #86efac;
+    --card-destructive: #fda4af;
+    --accent: var(--brand);
+    --accent-foreground: #24272b;
+    --action-muted: #e2d6c3;
+    --inset: #ddd5c7;
     --destructive: #b42338;
     --success: #12634c;
-    --highlight: #ba8200;
-    --border: #cbd5e1;
-    --input: #edf2f7;
+    --highlight: var(--brand);
+    --border: #c9bda9;
+    --input: #f4eee4;
     --ring: var(--brand);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    --chart-1: #3a3935;
+    --chart-2: #d76b2d;
+    --chart-3: #77756f;
+    --chart-4: #e9955e;
+    --chart-5: #56544e;
     --radius: 0.625rem;
     --sidebar: var(--card);
-    --sidebar-foreground: var(--foreground);
+    --sidebar-foreground: var(--card-foreground);
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);
     --sidebar-accent: var(--accent);
@@ -135,6 +140,11 @@ body::-webkit-scrollbar {
         --accent-foreground: #211a12;
         --muted: #3a3e48;
         --muted-foreground: #c6cbd4;
+        --card-muted-foreground: #c6cbd4;
+        --card-brand: #e6bd58;
+        --card-highlight: #e6bd58;
+        --card-success: #86efac;
+        --card-destructive: #fda4af;
         --action-muted: #373d48;
         --inset: #211c28;
         --destructive: #fda4af;
@@ -155,6 +165,10 @@ body::-webkit-scrollbar {
   * {
     @apply border-border outline-ring/50;
     }
+  [class~="bg-card"],
+  [class~="bg-card/95"] {
+    color: var(--card-foreground);
+  }
   body {
     @apply bg-background text-foreground;
     }
@@ -167,6 +181,63 @@ body::-webkit-scrollbar {
   @media (min-width: 768px) {
     html { scroll-padding-top: 12vh; }
   }
+}
+
+body [class~="bg-card"] .text-muted-foreground,
+body [class~="bg-card/95"] .text-muted-foreground {
+  color: var(--card-muted-foreground);
+}
+
+body [class~="bg-card"] a.text-muted-foreground:hover,
+body [class~="bg-card/95"] a.text-muted-foreground:hover {
+  color: var(--card-brand);
+}
+
+body [class~="bg-card"] .text-brand,
+body [class~="bg-card/95"] .text-brand {
+  color: var(--card-brand);
+}
+
+body [class~="bg-card"] .text-highlight,
+body [class~="bg-card/95"] .text-highlight {
+  color: var(--card-highlight);
+}
+
+body [class~="bg-card"] [class~="hover:text-brand"]:hover,
+body [class~="bg-card/95"] [class~="hover:text-brand"]:hover {
+  color: var(--card-brand);
+}
+
+body [class~="bg-card"][class~="hover:text-brand"]:hover,
+body [class~="bg-card/95"][class~="hover:text-brand"]:hover {
+  color: var(--card-brand);
+}
+
+body [class~="bg-card"].group:hover [class~="group-hover:text-brand"],
+body [class~="bg-card/95"].group:hover [class~="group-hover:text-brand"] {
+  color: var(--card-brand);
+}
+
+body [class~="bg-card"] [class~="hover:text-destructive"]:hover,
+body [class~="bg-card/95"] [class~="hover:text-destructive"]:hover {
+  color: var(--card-destructive);
+}
+
+body [class~="bg-card"] .text-success,
+body [class~="bg-card/95"] .text-success {
+  color: var(--card-success);
+}
+
+body [class~="bg-card"] .text-destructive,
+body [class~="bg-card/95"] .text-destructive {
+  color: var(--card-destructive);
+}
+
+body [class~="bg-card"] [class*="bg-muted"] .text-muted-foreground,
+body [class~="bg-card/95"] [class*="bg-muted"] .text-muted-foreground,
+body [class~="bg-card"] [class*="bg-muted"].text-muted-foreground,
+body [class~="bg-card/95"] [class*="bg-muted"].text-muted-foreground {
+  color: var(--muted-foreground);
 }
 
 .portfolio-preloader {
