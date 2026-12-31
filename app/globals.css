@@ -119,22 +119,35 @@ body::-webkit-scrollbar {
 
     @variant dark {
         color-scheme: only dark;
-        --background: #0d0d1f;
-        --foreground: #ffffff;
-        --card: #131332;
-        --brand: #a5f3fc;
-        --primary: #1e40af;
-        --primary-hover: #1e3a8a;
-        --secondary: #172554;
-        --muted: #1c1c3e;
-        --muted-foreground: #cbd5e1;
-        --action-muted: #131c40;
-        --inset: #090919;
+        --background: #19171f;
+        --foreground: #f7f3fa;
+        --card: #30343d;
+        --card-foreground: #f7f3fa;
+        --popover: #30343d;
+        --popover-foreground: #f7f3fa;
+        --brand: #e6bd58;
+        --primary: #e6bd58;
+        --primary-hover: #f0cb6b;
+        --primary-foreground: #211a12;
+        --secondary: #414650;
+        --secondary-foreground: #f7f3fa;
+        --accent: #e6bd58;
+        --accent-foreground: #211a12;
+        --muted: #3a3e48;
+        --muted-foreground: #c6cbd4;
+        --action-muted: #373d48;
+        --inset: #211c28;
         --destructive: #fda4af;
         --success: #86efac;
-        --highlight: #fcd34d;
+        --highlight: #e6bd58;
         --border: #ffffff26;
-        --input: #363659;
+        --input: #252830;
+        --ring: #e6bd58;
+        --chart-1: #e6bd58;
+        --chart-2: #aab4c2;
+        --chart-3: #768393;
+        --chart-4: #f0cb6b;
+        --chart-5: #596575;
     }
 }
 
@@ -155,6 +168,7 @@ body::-webkit-scrollbar {
     html { scroll-padding-top: 12vh; }
   }
 }
+
 .portfolio-preloader {
   transition: opacity 600ms ease;
 }
