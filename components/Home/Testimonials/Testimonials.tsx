@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Script from "next/script";
 import { MAX_IMAGE_BYTES, IMAGE_TYPES, type Testimonial } from "@/lib/testimonials";
+import FoldSend from "@/components/UI/FoldSend";
 
 const inputClass = "mt-2 w-full rounded-lg border border-border bg-input px-4 py-3 text-foreground outline-none placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/30";
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -18,6 +19,7 @@ export default function Testimonials() {
   const [rating, setRating] = useState(0);
   const [captchaVersion, setCaptchaVersion] = useState(0);
   const [scriptReady, setScriptReady] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -44,9 +46,7 @@ export default function Testimonials() {
     return () => turnstile.remove(id);
   }, [scriptReady, captchaVersion]);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
+  async function sendReview(form: HTMLFormElement) {
     const data = new FormData(form);
     const photo = data.get("image");
     setNotice("");
@@ -54,7 +54,7 @@ export default function Testimonials() {
     if (!(photo instanceof File) || !IMAGE_TYPES.includes(photo.type) || photo.size > MAX_IMAGE_BYTES || !photo.size) {
       setFailed(true);
       setNotice("Choose a JPEG, PNG, or WebP photo smaller than 2 MB.");
-      return;
+      throw new Error("Choose a JPEG, PNG, or WebP photo smaller than 2 MB.");
     }
     setPending(true);
     try {
@@ -67,10 +67,16 @@ export default function Testimonials() {
     } catch (error) {
       setFailed(true);
       setNotice(error instanceof Error ? error.message : "Unable to submit your review.");
+      throw error;
     } finally {
       setPending(false);
       setCaptchaVersion((value) => value + 1);
     }
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void sendReview(event.currentTarget).catch(() => {});
   }
 
   return (
@@ -112,6 +118,7 @@ export default function Testimonials() {
           </div>
           </div>
           <form
+            ref={formRef}
             onSubmit={submit}
             className="min-w-0 rounded-xl bg-card p-4 text-card-foreground sm:p-8"
             data-aos="fade-right"
@@ -133,7 +140,7 @@ export default function Testimonials() {
               <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
               <label className="flex items-start gap-3 text-sm text-muted-foreground"><input className="mt-1 accent-brand" type="checkbox" name="consent" value="yes" required /><span>I agree to my name, job title, company, photo, review, and rating being published on this portfolio.</span></label>
               {siteKey && <div className="max-w-full overflow-x-auto"><div id="testimonial-captcha" /></div>}
-              <button type="submit" className="w-full cursor-pointer rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-wait">{pending ? "Submitting…" : "Submit review"}</button>
+              <FoldSend className="w-full" label="Submit review" pendingLabel="Submitting…" successLabel="Submitted" retryLabel="Try again" width={220} height={52} validate={() => formRef.current?.reportValidity() ?? false} onSend={() => formRef.current ? sendReview(formRef.current) : undefined} />
             </fieldset>
             <p role="status" aria-live="polite" className={`mt-4 text-sm ${failed ? "text-destructive" : "text-success"}`}>{notice}</p>
           </form>

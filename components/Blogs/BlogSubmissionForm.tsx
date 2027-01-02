@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import Image from "next/image";
 import Script from "next/script";
 import { Plus, Trash2 } from "lucide-react";
 import RichTextEditor from "./RichTextEditor";
 import BlogContent from "./BlogContent";
 import type { BlogContentBlock } from "@/lib/blog-content";
+import FoldSend from "@/components/UI/FoldSend";
 
 type ImageDraft = { id: string; file: File; preview: string; alt: string; caption: string };
 type StorySection = { id: string; title: string; body: BlogContentBlock[] };
@@ -35,6 +36,7 @@ export default function BlogSubmissionForm() {
   const [scriptReady, setScriptReady] = useState(false);
   const [captchaVersion, setCaptchaVersion] = useState(0);
   const [tagsText, setTagsText] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
   const compiledBody: BlogContentBlock[] = [
     ...body,
     ...sections.flatMap(section => [
@@ -85,10 +87,8 @@ export default function BlogSubmissionForm() {
     setPreviewed(false);
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function sendBlog(formElement: HTMLFormElement) {
     setBusy(true); setError(""); setMessage("");
-    const formElement = event.currentTarget;
     const form = new FormData(formElement);
     try {
       const payload = new FormData();
@@ -116,7 +116,13 @@ export default function BlogSubmissionForm() {
       setPreviewOpen(false);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Unable to submit your blog.");
+      throw reason;
     } finally { setBusy(false); setCaptchaVersion(value => value + 1); }
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void sendBlog(event.currentTarget).catch(() => {});
   }
 
   function addImage(file: File, id: string) {
@@ -162,7 +168,7 @@ export default function BlogSubmissionForm() {
   const tags = tagsText.split(",").map(tag => tag.trim()).filter(Boolean);
   const fieldClass = "mt-2 w-full rounded-xl border border-border bg-input px-4 py-3 text-foreground placeholder:text-muted-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   return (
-    <form onSubmit={submit} onInput={() => setPreviewed(false)} onChange={() => setPreviewed(false)} className="space-y-6" aria-describedby="submission-note">
+    <form ref={formRef} onSubmit={submit} onInput={() => setPreviewed(false)} onChange={() => setPreviewed(false)} className="space-y-6" aria-describedby="submission-note">
       <p id="submission-note" className="rounded-xl border border-border bg-muted p-4 text-sm text-muted-foreground">Submissions are reviewed before publication. You can&apos;t edit or resubmit a blog after sending it.</p>
       <label className="block text-sm font-medium">Blog title<input className={fieldClass} name="title" value={title} onChange={event => setTitle(event.target.value)} required minLength={3} maxLength={120} /></label>
       <label className="block text-sm font-medium">Author name<input className={fieldClass} name="author" value={author} onChange={event => setAuthor(event.target.value)} required minLength={2} maxLength={80} autoComplete="name" /></label>
@@ -230,7 +236,7 @@ export default function BlogSubmissionForm() {
           {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
           <footer className="mt-6 flex flex-wrap items-center justify-end gap-3">
             <button type="button" onClick={() => setPreviewOpen(false)} className="rounded-xl border border-border px-5 py-3 font-medium hover:bg-muted">Edit blog</button>
-            <button type="submit" disabled={busy || !previewed} className="rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60">{busy ? "Submitting..." : "Looks good - submit for approval"}</button>
+            <FoldSend label="Looks good - submit for approval" pendingLabel="Submitting…" successLabel="Submitted" retryLabel="Try again" width={310} height={52} disabled={busy} validate={() => previewed && (formRef.current?.reportValidity() ?? false)} onSend={() => formRef.current ? sendBlog(formRef.current) : undefined} />
           </footer>
         </section>
       </div>}

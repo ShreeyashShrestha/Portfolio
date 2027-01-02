@@ -1,25 +1,25 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { BiEnvelope, BiMap, BiPhone } from "react-icons/bi";
 import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import FoldSend from "@/components/UI/FoldSend";
 
 const Contact = () => {
   const [result, setResult] = useState("");
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const sendMessage = async (form: HTMLFormElement) => {
     if (pending) return;
-    const form = event.currentTarget;
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     setFailed(false);
     setResult("");
     if (!accessKey) {
       setFailed(true);
       setResult("The contact form is currently unavailable. Please contact me by email or phone.");
-      return;
+      throw new Error("The contact form is currently unavailable.");
     }
     const formData = new FormData(form);
     formData.set("access_key", accessKey);
@@ -51,10 +51,15 @@ const Contact = () => {
               ? error.message
               : "Unable to send your message. Please try again.",
       );
+      throw error;
     } finally {
       window.clearTimeout(timeout);
       setPending(false);
     }
+  };
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void sendMessage(event.currentTarget).catch(() => {});
   };
   return (
     <div id="contact" className="py-10 md:py-16">
@@ -131,7 +136,7 @@ const Contact = () => {
         </div>
 
         {/* form */}
-        <form onSubmit={onSubmit} aria-label="Contact me" aria-busy={pending}>
+        <form ref={formRef} onSubmit={onSubmit} aria-label="Contact me" aria-busy={pending}>
         <div
           data-aos="zoom-in"
           data-aos-anchor-placement="top-center"
@@ -172,9 +177,7 @@ const Contact = () => {
             className="px-4 py-3.5 mt-4 sm:mt-6 bg-input text-foreground outline-none rounded-md w-full placeholder:text-muted-foreground h-[10rem] ring-1 ring-inset ring-border focus:ring-2 focus:ring-brand"
           ></textarea>
           <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
-          <button type="submit" disabled={pending} className="disabled:opacity-60 disabled:cursor-wait mt-6 w-full sm:mt-8 sm:w-auto px-6 sm:px-12 py-4 bg-primary hover:bg-primary-hover transition-all duration-300 cursor-pointer text-primary-foreground rounded-full">
-            {pending ? "Sending..." : "Send Message"}
-          </button>
+          <FoldSend className="mt-6 w-full sm:mt-8 sm:w-auto" label="Send Message" pendingLabel="Sending…" successLabel="Sent" retryLabel="Try again" width={210} height={56} validate={() => formRef.current?.reportValidity() ?? false} onSend={() => formRef.current ? sendMessage(formRef.current) : undefined} />
           <p role="status" aria-live="polite" className={`mt-4 text-sm ${failed ? "text-destructive" : "text-success"}`}>{result}</p>
         </div>
         </form>
