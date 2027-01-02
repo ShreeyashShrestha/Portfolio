@@ -71,7 +71,7 @@ const Hero = () => {
             strapLength={0.5}
             strapColor="#111111"
             strapWidth={0.65}
-            metal="gold"
+            metal={darkMode ? "gold" : "silver"}
             gravity={1}
             damping={0.5}
             elasticity={0.5}
