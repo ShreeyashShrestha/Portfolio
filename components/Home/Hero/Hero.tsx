@@ -57,13 +57,13 @@ const Hero = () => {
         {darkMode !== null && (
           <Lanyard
             face={darkMode ? "front" : "back"}
-            frontImage="/Images/mah.webp"
+            frontImage="/Images/Shreeyash-Shrestha.webp"
             backImage="/Images/IT-card.webp"
             strapImage="/Images/band.webp"
             imageFit="cover"
             cardColor="#ffffff"
             orientation="portrait"
-            finish="glossy"
+            finish="metallic"
             cornerRadius={0.3}
             size={0.82}
             dragOverflow={450}
@@ -71,7 +71,7 @@ const Hero = () => {
             strapLength={0.5}
             strapColor="#111111"
             strapWidth={0.65}
-            metal="silver"
+            metal="gold"
             gravity={1}
             damping={0.5}
             elasticity={0.5}
