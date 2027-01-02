@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Script from "next/script";
 import { MAX_IMAGE_BYTES, IMAGE_TYPES, type Testimonial } from "@/lib/testimonials";
 import FoldSend from "@/components/UI/FoldSend";
+import PeekRating from "@/components/UI/PeekRating";
 
 const inputClass = "mt-2 w-full rounded-lg border border-border bg-input px-4 py-3 text-foreground outline-none placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/30";
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -135,7 +136,10 @@ export default function Testimonials() {
                 <label className="block text-sm">Company<input name="company" autoComplete="organization" required maxLength={100} className={inputClass} /></label>
               </div>
               <label className="block text-sm">Your photo<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="photo-help" className={`${inputClass} file:mr-3 file:cursor-pointer file:rounded file:border-0 file:bg-primary file:px-3 file:py-1 file:text-primary-foreground file:transition-colors file:duration-300 file:hover:bg-primary-hover`} /><span id="photo-help" className="mt-2 block text-xs text-muted-foreground">JPEG, PNG, or WebP · Maximum 2 MB. Your photo will be public if published.</span></label>
-              <fieldset><legend className="mb-2 text-sm">Your rating</legend><div className="flex flex-wrap gap-2">{[1, 2, 3, 4, 5].map((value) => <label key={value} className="cursor-pointer"><input className="peer sr-only" type="radio" name="rating" value={value} checked={rating === value} onChange={() => setRating(value)} required /><span className={`flex h-11 w-11 items-center justify-center rounded-lg border text-2xl peer-focus-visible:ring-2 peer-focus-visible:ring-brand ${value <= rating ? "border-highlight/60 bg-highlight/10 text-highlight" : "border-border text-muted-foreground"}`} aria-hidden="true">★</span><span className="sr-only">{value} out of 5 stars</span></label>)}</div></fieldset>
+              <fieldset>
+                <legend className="mb-2 text-sm">Your rating</legend>
+                <PeekRating value={rating} onChange={setRating} required />
+              </fieldset>
               <label className="block text-sm">Your review<textarea name="review" required minLength={20} maxLength={1000} rows={5} className={`${inputClass} resize-y`} placeholder="What was it like working together?" /><span className="mt-2 block text-xs text-muted-foreground">20–1000 characters</span></label>
               <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
               <label className="flex items-start gap-3 text-sm text-muted-foreground"><input className="mt-1 accent-brand" type="checkbox" name="consent" value="yes" required /><span>I agree to my name, job title, company, photo, review, and rating being published on this portfolio.</span></label>
