@@ -7,6 +7,7 @@ import Resume from "./Resume/Resume";
 import Services from "./Services/Services";
 import Skills from "./Skills/Skills";
 import Testimonials from "./Testimonials/Testimonials";
+import Certificates from "./Certificates/Certificates";
 
 import "aos/dist/aos.css";
 import Aos from "aos";
@@ -84,6 +85,7 @@ const Home = ({ projects }: { projects: Project[] }) => {
       <Resume />
       <Projects projects={projects} />
       <Skills />
+      <Certificates />
       <Testimonials />
       <Contact />
     </div>

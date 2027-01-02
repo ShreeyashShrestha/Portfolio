@@ -21,6 +21,11 @@ export const NavLinks = [
   },
   {
     id: 5,
+    url: "/#certificates",
+    Label: "Certificates",
+  },
+  {
+    id: 6,
     url: "/#contact",
     Label: "Contact",
   },
