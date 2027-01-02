@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import Folder, { type FolderEntry } from "@/components/ui/Folder";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import Folder, { type FolderEntry } from "@/components/Home/Certificates/Folder";
 import { isDarkMode, subscribeToTheme } from "@/lib/theme";
 
 const serverIsDarkMode = () => false;
@@ -37,6 +37,11 @@ const certificates: FolderEntry[] = [
 
 export default function Certificates() {
   const isDark = useSyncExternalStore(subscribeToTheme, isDarkMode, serverIsDarkMode);
+  const [folderColor, setFolderColor] = useState("#3d8bff");
+
+  useEffect(() => {
+    setFolderColor(isDark ? "#eab308" : "#e1793e");
+  }, [isDark]);
 
   return (
     <section
@@ -66,7 +71,7 @@ export default function Certificates() {
               items={certificates}
               mode="flap"
               variant="solid"
-              color={isDark ? "#eab308" : "#e1793e"}
+              color={folderColor}
               paperColor="transparent"
               theme="light"
               layout="spread"

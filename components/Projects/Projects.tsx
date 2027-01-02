@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import CircularCarousel from "../CircularCarousel";
+import CircularCarousel from "./CircularCarousel";
 import Link from "next/link";
 import type { Project, ProjectImage } from "@/lib/projects";
 
