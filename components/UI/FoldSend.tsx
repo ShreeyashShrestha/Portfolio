@@ -147,6 +147,11 @@ export default function FoldSend({
   const collapseDelay = pending ? weight * 0.22 : 0;
   const waiting = stage === 'wait' && !reduce;
   const travel = Math.min(width * 0.78, height * 2.35);
+  const surfaceWidth = pending
+    ? height + 12
+    : done
+      ? Math.min(width, height + 37 + successLabel.length * height * 0.145)
+      : width;
   return (
     <motion.button
       type="button"
@@ -174,22 +179,21 @@ export default function FoldSend({
     >
       <motion.span
         aria-hidden="true"
-        className="absolute h-full max-w-full pointer-events-none [box-shadow:0_1px_2px_#0000000a,0_0_0_1px_light-dark(#0000000e,transparent)]"
+        className="absolute left-0 h-full max-w-full pointer-events-none [box-shadow:0_1px_2px_#0000000a,0_0_0_1px_light-dark(#0000000e,transparent)]"
         style={{ background }}
         initial={false}
         animate={{
-          width: pending
-            ? height + 12
-            : done
-              ? Math.min(width, height + 37 + successLabel.length * height * 0.145)
-              : width,
+          width: surfaceWidth,
           borderRadius: pending ? Math.min(height / 2, radius + 4) : Math.min(height / 2, radius)
         }}
         transition={{ duration: weight, ease, delay: collapseDelay }}
       />
-      <span
+      <motion.span
         className="relative flex items-center justify-center min-w-0 max-w-full pointer-events-none"
         aria-hidden="true"
+        initial={false}
+        animate={{ x: (surfaceWidth - width) / 2 }}
+        transition={{ duration: weight, ease, delay: collapseDelay }}
       >
         <span
           className="relative grid place-items-center shrink-0 [perspective:160px]"
@@ -335,7 +339,7 @@ export default function FoldSend({
             {done || failed ? text : label}
           </motion.span>
         </motion.span>
-      </span>
+      </motion.span>
       <span className="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap" role="status">
         {pending ? pendingLabel : done ? successLabel : failed ? 'Send failed' : ''}
       </span>
